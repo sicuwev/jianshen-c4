@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="健身计划">
+<meta name="theme-color" content="#0f0f1a">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%23ff6b9d'/><stop offset='100%25' style='stop-color:%23c44dff'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%231a1a2e'/><rect x='18' y='42' width='64' height='16' rx='8' fill='url(%23g)'/><rect x='12' y='42' width='12' height='16' rx='4' fill='%23ff6b9d'/><rect x='76' y='42' width='12' height='16' rx='4' fill='%23c44dff'/><rect x='28' y='38' width='14' height='20' rx='5' fill='%23ff6b9d'/><rect x='58' y='38' width='14' height='20' rx='5' fill='%23c44dff'/></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%23ff6b9d'/><stop offset='100%25' style='stop-color:%23c44dff'/></linearGradient></defs><rect width='200' height='200' rx='40' fill='%231a1a2e'/><rect x='36' y='88' width='128' height='24' rx='12' fill='url(%23g)'/><rect x='24' y='88' width='20' height='24' rx='8' fill='%23ff6b9d'/><rect x='156' y='88' width='20' height='24' rx='8' fill='%23c44dff'/><rect x='56' y='80' width='24' height='32' rx='8' fill='%23ff6b9d'/><rect x='120' y='80' width='24' height='32' rx='8' fill='%23c44dff'/></svg>">
+<title>个人定制健身训练计划</title>
+<style>
+:root{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--bg:#0f0f1a;--card:#1a1a2e;--card2:#22223e;--accent:#ff6b9d;--accent2:#c44dff;--accent3:#4ecdc4;--text:#e8e8f0;--text2:#9999b0;--text3:#666680;--green:#4ade80;--orange:#fb923c;--blue:#60a5fa;--red:#fb7185;--radius:16px;--shadow:0 4px 20px rgba(0,0,0,.3)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:calc(100px + var(--safe-bottom))}.header{background:linear-gradient(135deg,var(--accent),var(--accent2));padding:calc(20px + var(--safe-top)) 16px 16px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(255,107,157,.3)}.header h1{font-size:22px;font-weight:800}.header p{font-size:12px;opacity:.88;margin-top:4px}.day-tabs{display:flex;gap:8px;padding:12px 16px;background:var(--card);position:sticky;top:calc(62px + var(--safe-top));z-index:99;box-shadow:0 2px 10px rgba(0,0,0,.2)}.day-tab{flex:1;padding:10px 4px;border-radius:12px;background:var(--card2);border:2px solid transparent;text-align:center;cursor:pointer;font-size:13px;color:var(--text2)}.day-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:var(--accent);box-shadow:0 4px 12px rgba(255,107,157,.4)}.day-tab .day-num{font-size:17px;font-weight:800;display:block}.day-tab .day-name{font-size:10px;margin-top:2px}.progress-bar{height:4px;background:var(--card2);position:sticky;top:calc(114px + var(--safe-top));z-index:98}.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--green),var(--accent3));transition:width .3s}.progress-text{position:absolute;right:16px;top:-22px;font-size:11px;color:var(--text2)}.quick-panel{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 2px}.quick-card,.checkin-card,.section{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}.quick-card{padding:12px;border:1px solid rgba(255,255,255,.06)}.quick-title{font-size:12px;color:var(--text2);margin-bottom:5px}.quick-value{font-size:18px;font-weight:800;color:var(--accent3)}.quick-sub{font-size:10px;color:var(--text3);margin-top:2px}.checkin-card{margin:12px 16px;padding:14px;background:linear-gradient(135deg,rgba(78,205,196,.14),rgba(255,107,157,.12));border:1px solid rgba(78,205,196,.3)}.checkin-section{background:linear-gradient(135deg,rgba(78,205,196,.14),rgba(255,107,157,.12));border:1px solid rgba(78,205,196,.3)}.checkin-top{display:flex;align-items:center;gap:10px}.checkin-top h3{font-size:16px}.checkin-btn{margin-left:auto;border:0;border-radius:12px;padding:9px 12px;background:var(--accent3);color:#071313;font-weight:800;cursor:pointer}.checkin-btn.done{background:var(--green)}.checkin-meta{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.meta-box{background:rgba(255,255,255,.06);border-radius:12px;padding:8px;text-align:center}.meta-num{font-size:18px;font-weight:800;color:var(--green)}.meta-label{font-size:10px;color:var(--text2)}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.cal-day{height:28px;border-radius:8px;background:rgba(255,255,255,.05);font-size:10px;color:var(--text3);display:flex;align-items:center;justify-content:center}.cal-day.done{background:rgba(74,222,128,.22);color:var(--green);border:1px solid rgba(74,222,128,.4)}.cal-day.today{outline:1px solid var(--accent)}.section{margin:12px 16px;overflow:hidden}.section-header{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-size:15px;font-weight:700}.section-header .icon{font-size:22px}.section-header .badge{margin-left:auto;font-size:11px;background:var(--card2);padding:3px 10px;border-radius:20px;color:var(--text2)}.section-body{display:none;padding:0 12px 12px}.section.open .section-body{display:block}.section.open .section-header .arrow{transform:rotate(180deg)}.arrow{transition:.3s;color:var(--text3);font-size:12px}.sec-warmup .section-header{border-left:4px solid var(--orange)}.sec-strength .section-header{border-left:4px solid var(--accent)}.sec-core .section-header{border-left:4px solid var(--green)}.sec-cardio .section-header{border-left:4px solid var(--blue)}.sec-stretch .section-header{border-left:4px solid var(--accent3)}.sec-meal .section-header{border-left:4px solid var(--red)}.ws-list{padding:8px 0;display:grid;gap:9px}.ws-item{display:flex;align-items:center;gap:10px;padding:9px 10px;font-size:13px;background:rgba(255,255,255,.04);border-radius:12px}.ws-thumb{width:70px;height:54px;border-radius:10px;overflow:hidden;background:#fff;flex-shrink:0}.ws-thumb img{width:100%;height:100%;object-fit:contain}.ws-icon{font-size:12px;width:22px;height:22px;border-radius:8px;background:rgba(78,205,196,.12);color:var(--accent3);display:flex;align-items:center;justify-content:center;flex-shrink:0}.ws-text{flex:1;color:var(--text2);line-height:1.4}.ws-timer{display:inline-flex;align-items:center;gap:2px;background:rgba(78,205,196,.15);color:var(--accent3);border:1px solid rgba(78,205,196,.3);border-radius:8px;padding:2px 8px;font-size:11px;cursor:pointer;white-space:nowrap;user-select:none}.ws-timer:active{transform:scale(.95)}.ws-timer.running{background:var(--accent3);color:#fff}.ws-rep{font-size:12px;color:var(--accent3);background:rgba(78,205,196,.1);padding:2px 8px;border-radius:8px;white-space:nowrap}.ws-bili{display:inline-flex;align-items:center;gap:3px;background:rgba(251,113,133,.12);color:#ff6b9d;border:1px solid rgba(251,113,133,.25);border-radius:8px;padding:3px 10px;font-size:11px;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:all .15s}.ws-bili:active{transform:scale(.95);background:rgba(251,113,133,.2)}.ex-card{background:var(--card2);border-radius:12px;margin-bottom:10px;overflow:hidden;border:1px solid rgba(255,255,255,.05)}.ex-top{display:flex;align-items:center;gap:12px;padding:12px 14px}.ex-img{width:88px;height:68px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;border:1px solid rgba(255,255,255,.08)}.ex-img img{width:100%;height:100%;object-fit:contain}.ex-info{flex:1;min-width:0}.ex-name{font-size:15px;font-weight:700}.ex-en{font-size:10px;color:var(--text3);margin-top:1px}.ex-muscle{display:inline-block;font-size:10px;background:rgba(78,205,196,.15);color:var(--accent3);padding:2px 8px;border-radius:10px;margin-top:4px}.ex-toggle{width:28px;height:28px;border-radius:8px;background:var(--card);border:none;color:var(--text2);font-size:16px;cursor:pointer;flex-shrink:0}.ex-detail{display:none;padding:10px 14px 12px;border-top:1px solid rgba(255,255,255,.05)}.ex-card.open .ex-detail{display:block}.ex-card.open .ex-toggle{transform:rotate(180deg)}.figure-large{background:#fff;border-radius:14px;margin-bottom:10px;padding:8px;text-align:center}.figure-large img{width:100%;max-height:280px;object-fit:contain;border-radius:12px;display:block}.figure-caption{font-size:11px;color:#555;margin-top:6px}.source-note{font-size:10px;color:var(--text3);margin-top:4px}.video-links{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}.video-link{display:inline-flex;padding:7px 10px;border-radius:10px;background:rgba(255,107,157,.14);color:#ff9fbd;text-decoration:none;font-size:12px;font-weight:700}.video-link.xhs{background:rgba(196,77,255,.14);color:#d89cff}.sets-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.set-chip{display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.05);font-size:12px;cursor:pointer;border:1.5px solid transparent}.set-chip.done{background:rgba(74,222,128,.15);border-color:var(--green);color:var(--green)}.tips{font-size:12px;color:var(--text2);line-height:1.7;padding:10px 12px;background:rgba(255,255,255,.03);border-radius:10px}.tips li{margin-bottom:4px;list-style:none;padding-left:14px;position:relative}.tips li::before{content:'▸';position:absolute;left:0;color:var(--accent)}.rest-trigger{display:inline-block;padding:5px 12px;border-radius:8px;background:rgba(251,146,60,.15);color:var(--orange);font-size:11px;cursor:pointer;margin:6px 8px 10px 0}.cardio-box{padding:16px;text-align:center}.cardio-info{font-size:13px;color:var(--text2);margin-bottom:12px;line-height:1.6}.cardio-info b{color:var(--orange);font-size:15px}.timer-display{font-size:42px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent3);margin:8px 0}.timer-display.running{color:var(--orange)}.timer-display.done{color:var(--green)}.timer-btns{display:flex;gap:8px;justify-content:center}.tbtn{padding:8px 20px;border-radius:10px;border:none;font-size:13px;font-weight:600;cursor:pointer}.tbtn.start{background:var(--green);color:#0f0f1a}.tbtn.reset{background:var(--card);color:var(--text2)}.meal-card{background:var(--card2);border-radius:14px;margin-bottom:10px;padding:14px;border:1px solid rgba(255,255,255,.06)}.meal-title{font-size:15px;font-weight:800;color:var(--orange);margin-bottom:6px}.meal-desc{font-size:12px;color:var(--text2);line-height:1.7}.meal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.food{background:rgba(255,255,255,.05);border-radius:10px;padding:9px;font-size:12px;color:var(--text2)}.food b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}.meal-note{font-size:11px;color:var(--text3);line-height:1.6;margin-top:10px;padding:8px;background:rgba(255,255,255,.04);border-radius:10px}.float-timer{position:fixed;bottom:calc(20px + var(--safe-bottom));left:50%;transform:translateX(-50%);background:var(--card);border-radius:20px;padding:12px 20px;display:none;align-items:center;gap:12px;box-shadow:0 8px 30px rgba(0,0,0,.5);z-index:200;max-width:380px;width:calc(100% - 40px)}.float-timer.show{display:flex}.ft-label{font-size:11px;color:var(--text3)}.ft-time{font-size:28px;font-weight:800;color:var(--orange)}.ft-close{background:var(--card2);border:none;color:var(--text2);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;margin-left:auto}.fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#111;background:#fff;font-size:12px;padding:8px;text-align:center}.reset-day{margin:16px;border:0;width:calc(100% - 32px);padding:12px;border-radius:14px;background:rgba(255,255,255,.08);color:var(--text2);font-weight:700}@media(max-width:380px){.header h1{font-size:18px}.day-tab{font-size:11px}.ex-name{font-size:14px}.ex-img{width:78px}.ws-thumb{width:62px;height:48px}}
+</style>
+<script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'0d0d482df35b4a889cfaeb6d96c58b49'
+    });
+  }catch(e){}
+})();
+</script></head>
+<body>
+<div class="header"><h1>个人定制健身训练计划</h1><p>混合减脂 · 每周7天 · 2天健身房 · 居家拳击 · 手臂重点 · 臀腿塑形</p></div>
+<div class="day-tabs" id="dayTabs"><div class="day-tab active"><span class="day-num">周一</span><span class="day-name">臀腿重点</span></div><div class="day-tab"><span class="day-num">周二</span><span class="day-name">拳击+徒手</span></div><div class="day-tab"><span class="day-num">周三</span><span class="day-name">休息日</span></div><div class="day-tab"><span class="day-num">周四</span><span class="day-name">手臂重点</span></div><div class="day-tab"><span class="day-num">周五</span><span class="day-name">拳击</span></div><div class="day-tab"><span class="day-num">周六</span><span class="day-name">轻训/休息</span></div><div class="day-tab"><span class="day-num">周日</span><span class="day-name">休息日</span></div></div><div class="day-tab"><span class="day-num">D2</span><span class="day-name">臀腿塑形</span></div><div class="day-tab"><span class="day-num">D3</span><span class="day-name">上肢拉+二头</span></div><div class="day-tab"><span class="day-num">🏠</span><span class="day-name">居家轻训</span></div></div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%;"></div><span class="progress-text" id="progressText">0%</span></div>
+<div id="content"></div>
+<div class="float-timer" id="floatTimer"><div><div class="ft-label">休息倒计时</div><div class="ft-time" id="ftTime">00:60</div></div><button class="ft-close" onclick="closeFloatTimer()">✕</button></div>
+<script>
+const exerciseImages={
+'gluteBridge':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/3013-u0cNiij.gif',
+'barbellSquat':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0043-qXTaZnJ.gif',
+'squatReach':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1685-QChZi3x.gif',
+'kneePushup':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/3211-ZOuKWir.gif',
+'plank':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/2135-VBAWRPG.gif',
+'highKnee':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/3636-ealLwvX.gif',
+'foamHam':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1576-sU5BrfP.gif',
+'foamGlute':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1424-DeDThfG.gif',
+'foamQuad':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1564-tFGKm99.gif',
+'lungeStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1559-2LQkNPW.gif',
+'hipRotation':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0257-X7jbxra.gif',
+'armCircle':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1363-JbC2iaV.gif',
+'bandOpen':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0993-sTfvVsG.gif',
+'bandRow':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0990-DKBwJrL.gif',
+'catCow':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1365-GSDioYu.gif',
+'wallAngel':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1271-Uto7l43.gif',
+'externalRotation':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0864-x306lCW.gif',
+'chestOpen':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0993-sTfvVsG.gif',
+'frontDeltStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1271-Uto7l43.gif',
+'foamUpperBack':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/2207-c3Pfhti.gif',
+'rearDeltStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0669-xifhB5W.gif',
+'shoulderStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1271-Uto7l43.gif',
+'bicepWallStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1259-QoHIhPl.gif',
+'tricepStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0817-uOV3Itw.gif',
+'chestStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1405-chfnQnM.gif',
+'hipThrust':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1409-qKBpF7I.gif',
+'rdl':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0085-wQ2c4XD.gif',
+'hipAbduction':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0597-CHpahtl.gif',
+'hipAdduction':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0598-oHsrypV.gif',
+'splitSquat':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/2368-9E25EOx.gif',
+'pullup':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0017-kiJ4Z2K.gif',
+'latPulldown':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0197-qdRxqCj.gif',
+'cableRow':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0861-fUBheHs.gif',
+'straightArm':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0238-x69MAlq.gif',
+'dbRow':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0327-7vG5o25.gif',
+'facePull':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/3697-G61cXLk.gif',
+'reverseFly':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0383-EAs3xL9.gif',
+'shoulderPress':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0405-znQUdHY.gif',
+'machineShoulderPress':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0603-67n3r98.gif',
+'lateralRaise':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0334-DsgkuIt.gif',
+'pecDeck':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0596-v3xmPAR.gif',
+'frontRaise':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0310-3eGE2JC.gif',
+'tricepPushdown':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0241-gAwDzB3.gif',
+'bicepCurl':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0294-NbVPDMW.gif',
+'tricepExtension':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0430-PdmaD0N.gif',
+'hammerCurl':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0313-slDvUAU.gif',
+'cableKickback':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0860-HEJ6DIX.gif',
+'bentOverTricep':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0333-W6PxUkg.gif',
+'overheadTricep':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0194-2IxROQ1.gif',
+'concentrationCurl':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0297-gvsWLQw.gif',
+'gluteStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1424-DeDThfG.gif',
+'seatedHam':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1511-99rWm7w.gif',
+'butterfly':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1494-bWlZvXh.gif',
+'quadStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1512-qBcKorM.gif',
+'calfStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1377-m0tCHqc.gif',
+'standingCalfStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1398-qOKcgVP.gif',
+'childPose':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1346-f38OEuO.gif',
+'downwardDog':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1341-yU7w7CA.gif',
+'hamStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1576-sU5BrfP.gif',
+'latStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0794-1jXLYEw.gif',
+'cobra':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1366-01qpYSe.gif',
+'upperBackStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1365-GSDioYu.gif',
+'chestAndShoulder':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1271-Uto7l43.gif',
+'dbBenchPress':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0289-SpYC0Kp.gif',
+'oneArmTricep':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0362-nAuHPcD.gif',
+'dbRdl':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1459-rR0LJzx.gif',
+'gobletSquat':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1760-yn8yg1r.gif',
+'cableHipExt':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0228-Kpajagk.gif'
+};
+const movementImages={
+'gluteBridge':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/3013-u0cNiij.gif',
+'barbellSquat':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0043-qXTaZnJ.gif',
+'squatReach':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1685-QChZi3x.gif',
+'kneePushup':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/3211-ZOuKWir.gif',
+'plank':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/2135-VBAWRPG.gif',
+'highKnee':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/3636-ealLwvX.gif',
+'foamHam':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1576-sU5BrfP.gif',
+'foamGlute':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1424-DeDThfG.gif',
+'foamQuad':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1564-tFGKm99.gif',
+'lungeStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1559-2LQkNPW.gif',
+'hipRotation':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0257-X7jbxra.gif',
+'armCircle':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1363-JbC2iaV.gif',
+'bandOpen':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0993-sTfvVsG.gif',
+'bandRow':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0990-DKBwJrL.gif',
+'catCow':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1365-GSDioYu.gif',
+'wallAngel':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1271-Uto7l43.gif',
+'externalRotation':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0864-x306lCW.gif',
+'chestOpen':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0993-sTfvVsG.gif',
+'frontDeltStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1271-Uto7l43.gif',
+'foamUpperBack':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/2207-c3Pfhti.gif',
+'rearDeltStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0669-xifhB5W.gif',
+'shoulderStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1271-Uto7l43.gif',
+'bicepWallStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1259-QoHIhPl.gif',
+'tricepStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0817-uOV3Itw.gif',
+'chestStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1405-chfnQnM.gif',
+'hipThrust':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1409-qKBpF7I.gif',
+'rdl':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0085-wQ2c4XD.gif',
+'hipAbduction':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0597-CHpahtl.gif',
+'hipAdduction':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0598-oHsrypV.gif',
+'splitSquat':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/2368-9E25EOx.gif',
+'pullup':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0017-kiJ4Z2K.gif',
+'latPulldown':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0197-qdRxqCj.gif',
+'cableRow':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0861-fUBheHs.gif',
+'straightArm':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0238-x69MAlq.gif',
+'dbRow':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0327-7vG5o25.gif',
+'facePull':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/3697-G61cXLk.gif',
+'reverseFly':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0383-EAs3xL9.gif',
+'shoulderPress':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0405-znQUdHY.gif',
+'machineShoulderPress':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0603-67n3r98.gif',
+'lateralRaise':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0334-DsgkuIt.gif',
+'pecDeck':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0596-v3xmPAR.gif',
+'frontRaise':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0310-3eGE2JC.gif',
+'tricepPushdown':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0241-gAwDzB3.gif',
+'bicepCurl':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0294-NbVPDMW.gif',
+'tricepExtension':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0430-PdmaD0N.gif',
+'hammerCurl':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0313-slDvUAU.gif',
+'cableKickback':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0860-HEJ6DIX.gif',
+'bentOverTricep':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0333-W6PxUkg.gif',
+'overheadTricep':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0194-2IxROQ1.gif',
+'concentrationCurl':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0297-gvsWLQw.gif',
+'gluteStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1424-DeDThfG.gif',
+'seatedHam':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1511-99rWm7w.gif',
+'butterfly':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1494-bWlZvXh.gif',
+'quadStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1512-qBcKorM.gif',
+'calfStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1377-m0tCHqc.gif',
+'standingCalfStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1398-qOKcgVP.gif',
+'childPose':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1346-f38OEuO.gif',
+'downwardDog':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1341-yU7w7CA.gif',
+'hamStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1576-sU5BrfP.gif',
+'latStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0794-1jXLYEw.gif',
+'cobra':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1366-01qpYSe.gif',
+'upperBackStretch':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1365-GSDioYu.gif',
+'chestAndShoulder':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1271-Uto7l43.gif',
+'dbBenchPress':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0289-SpYC0Kp.gif',
+'oneArmTricep':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0362-nAuHPcD.gif',
+'dbRdl':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1459-rR0LJzx.gif',
+'gobletSquat':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1760-yn8yg1r.gif',
+'cableHipExt':'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0228-Kpajagk.gif'
+};
+const plan={
+day1:{title:'周一',subtitle:'臀腿重点',icon:'周一',goal:'臀大肌 + 腘绳肌 + 股四头肌 + 臀中肌 + 手臂 + 燃脂',mealFocus:'臀腿大肌群日练后30-90分钟进食：牛肉/鸡胸肉/虾仁约1掌心（25-30g蛋白质）+ 红薯/玉米/杂粮饭1份 + 绿叶菜，例：牛肉炒西兰花 + 半碗杂粮饭 + 绿叶菜。训练日总热量约1400-1450 kcal。',sections:[
+{type:'warmup',icon:'🔥',title:'热身',badge:'8-10分钟',items:[["椭圆机/快走慢速", "5分钟"], ["髋关节绕环", "30秒/侧", "hipRotation"], ["弓步前后交替", "8次/侧", "lungeStretch"], ["徒手深蹲（慢下）", "12次", "squatReach"], ["弹力带侧向行走", "10步/方向"]]},
+{type:'strength',icon:'🏋️',title:'无氧训练',badge:'35-40分钟',exercises:[
+["杠铃深蹲", "Barbell Full Squat", "barbellSquat", "股四头肌+臀大肌", 4, "10-12次", 90, ["背挺直，膝盖对准脚尖，蹲至大腿平行，起来时脚跟发力"]],
+["罗马尼亚硬拉（哑铃/杠铃）", "Romanian Deadlift", "rdl", "腘绳肌+臀大肌", 4, "10-12次", 60, ["背挺直、髋向后折，负重贴腿下滑，感受大腿后侧拉伸"]],
+["杠铃臀推", "Barbell Glute Bridge", "hipThrust", "臀大肌", 4, "12-15次", 60, ["肩胛贴凳，脚跟发力顶髋，顶峰夹臀2秒，不用腰代偿"]],
+["站姿哑铃弯举", "Dumbbell Curl", "bicepCurl", "肱二头肌", 3, "12次", 45, ["大臂贴紧身体，不借力晃动，慢放控制"]],
+["坐姿髋外展机", "Lever Seated Hip Abduction", "hipAbduction", "臀中肌", 4, "15次", 45, ["身体前倾30度更练臀中肌，慢开慢合，顶峰停1秒"]]]},
+{type:'cardio',icon:'🏃‍♀️',title:'有氧',badge:'20分钟',cardio:{"mode": "爬坡快走（或椭圆机）", "incline": "12-15", "speed": "4.0-4.5 km/h", "hr": "130-145 bpm", "duration": 20}},
+{type:'stretch',icon:'🧘',title:'拉伸',badge:'5-8分钟',items:[["鸽式拉伸", "30秒/侧", "gluteStretch"], ["坐姿体前屈", "30秒×2", "seatedHam"], ["股四头肌站立拉伸", "30秒/侧", "quadStretch"], ["蝴蝶式", "30秒", "butterfly"], ["婴儿式", "30秒", "childPose"]]},
+{type:'meal',icon:'🍽️',title:'练后健身餐',badge:'30-90分钟内'}]},
+day2:{title:'周二',subtitle:'拳击+徒手',icon:'周二',goal:'燃脂 + 手臂 + 核心',mealFocus:'居家训练日热量约1400-1450 kcal，蛋白质保持120g+/天；练后可加无糖酸奶1杯+半根香蕉；多喝水2L+。',sections:[
+{type:'warmup',icon:'🔥',title:'热身',badge:'5分钟',items:[["原地小跑", "3分钟"], ["肩关节环绕", "前后各10圈", "armCircle"], ["徒手深蹲", "10次", "squatReach"]]},
+{type:'strength',icon:'🏋️',title:'徒手小循环',badge:'3轮 · 约10分钟',exercises:[
+["徒手深蹲", "Bodyweight Squat", "squatReach", "股四头肌+臀", 3, "15次", 30, ["下蹲至大腿平行，膝盖对准脚尖，起来脚跟发力"]],
+["臀桥", "Low Glute Bridge", "gluteBridge", "臀大肌", 3, "15次", 30, ["顶峰夹臀2秒慢放；可抱水瓶加重"]],
+["跪姿俯卧撑", "Kneeling Push-Up", "kneePushup", "胸+手臂", 3, "10次", 30, ["身体一条线，胸口接近地面再推起"]],
+["平板支撑", "Front Plank", "plank", "核心", 3, "30秒", 30, ["身体一条线，不塌腰不撅臀"]],
+["高抬腿", "High Knee", "highKnee", "燃脂+核心", 3, "30秒", 30, ["快速交替抬腿+摆臂，保持节奏"]]]},
+{type:'cardio',icon:'🥊',title:'Switch有氧拳击',badge:'30-40分钟',cardio:{"mode": "Switch 有氧拳击", "incline": "—", "speed": "跟打游戏节奏", "hr": "130-150 bpm", "duration": 35}},
+{type:'stretch',icon:'🧘',title:'拉伸放松',badge:'5分钟',items:[["猫牛式", "8次", "catCow"], ["婴儿式", "30秒", "childPose"], ["股四头肌拉伸", "30秒/侧", "quadStretch"], ["小腿拉伸", "30秒/侧", "calfStretch"]]},
+{type:'meal',icon:'🍽️',title:'居家饮食',badge:'约1400-1450 kcal'}]},
+day3:{title:'周三',subtitle:'休息日',icon:'周三',goal:'恢复 · 散步 + 拉伸放松',mealFocus:'休息日热量1300-1380 kcal，蛋白质保持120g+/天不降低；多喝水2L+，睡够7-8小时。不训练≠可以乱吃。',sections:[
+{type:'stretch',icon:'🚶',title:'休息日活动',badge:'30分钟可选',items:[["轻度散步", "30-40分钟"], ["瑜伽/泡沫轴放松", "15分钟"], ["全身静态拉伸", "10分钟"], ["热水澡放松", "10分钟"]]},
+{type:'meal',icon:'🍽️',title:'休息日饮食',badge:'约1300-1380 kcal'}]},
+day4:{title:'周四',subtitle:'手臂重点',icon:'周四',goal:'肱三头肌 + 肱二头肌（纯手臂日）',mealFocus:'手臂训练日练后30-90分钟：鸡胸肉/鱼/虾约1掌心（20-25g蛋白质）+ 红薯/玉米半份 + 绿叶菜，例：煎三文鱼 + 半根玉米 + 生菜沙拉 + 无糖酸奶。训练日总热量约1400-1450 kcal。',sections:[
+{type:'warmup',icon:'🔥',title:'热身',badge:'8-10分钟',items:[["椭圆机/快走慢速", "5分钟"], ["弹力带肩关节环绕", "前后各10圈", "armCircle"], ["弹力带左右绕肩", "10次/侧"], ["徒手深蹲（激活全身）", "12次", "squatReach"]]},
+{type:'strength',icon:'🏋️',title:'无氧训练',badge:'30-35分钟',exercises:[
+["哑铃颈后臂屈伸", "Dumbbell One Arm Triceps Extension", "oneArmTricep", "肱三头肌", 4, "12次", 60, ["大臂固定贴耳，小臂向后上方伸直，顶峰停1秒"]],
+["绳索三头下压", "Cable Triceps Pushdown", "tricepPushdown", "肱三头肌", 4, "12-15次", 45, ["肘部贴身，下压至完全伸直，顶峰停1秒"]],
+["俯身哑铃臂屈伸", "Dumbbell Bent Over Triceps Extension", "bentOverTricep", "肱三头肌", 3, "12次/侧", 45, ["背平行地面，大臂不动，小臂向后伸直，顶峰停1秒"]],
+["哑铃锤式弯举", "Dumbbell Hammer Curl", "hammerCurl", "肱二头肌", 3, "12次", 45, ["大臂贴身，像拿锤子一样弯举，慢放"]]]},
+{type:'cardio',icon:'🏃‍♀️',title:'有氧',badge:'20分钟',cardio:{"mode": "爬坡快走", "incline": "10-12", "speed": "4.5 km/h", "hr": "130-140 bpm", "duration": 20}},
+{type:'stretch',icon:'🧘',title:'拉伸',badge:'5-8分钟',items:[["肱二头肌拉伸", "20秒/侧", "bicepWallStretch"], ["肱三头肌拉伸", "20秒/侧", "tricepStretch"], ["胸肌门框拉伸", "30秒/侧", "chestStretch"], ["背阔肌拉伸（单臂过头侧弯）", "30秒/侧", "latStretch"], ["猫牛式", "8次", "catCow"]]},
+{type:'meal',icon:'🍽️',title:'练后健身餐',badge:'30-90分钟内'}]},
+day5:{title:'周五',subtitle:'拳击',icon:'周五',goal:'燃脂 · Switch有氧拳击',mealFocus:'拳击日按训练日标准吃（1400-1450 kcal），蛋白质保持120g+/天；多喝水2L+。',sections:[
+{type:'warmup',icon:'🔥',title:'热身',badge:'5分钟',items:[["原地小跑", "3分钟"], ["肩关节环绕", "前后各10圈", "armCircle"], ["徒手深蹲", "10次", "squatReach"]]},
+{type:'cardio',icon:'🥊',title:'Switch有氧拳击',badge:'30-40分钟',cardio:{"mode": "Switch 有氧拳击", "incline": "—", "speed": "跟打游戏节奏", "hr": "130-150 bpm", "duration": 35}},
+{type:'stretch',icon:'🧘',title:'拉伸放松',badge:'5分钟',items:[["猫牛式", "8次", "catCow"], ["婴儿式", "30秒", "childPose"], ["股四头肌拉伸", "30秒/侧", "quadStretch"], ["小腿拉伸", "30秒/侧", "calfStretch"]]},
+{type:'meal',icon:'🍽️',title:'居家饮食',badge:'约1400 kcal'}]},
+day6:{title:'周六',subtitle:'轻训/休息',icon:'周六',goal:'徒手轻训 · 拉伸放松',mealFocus:'周六轻训热量约1300-1380 kcal，蛋白质保持120g+/天；如完全休息则按休息日执行。',sections:[
+{type:'warmup',icon:'🔥',title:'热身',badge:'5分钟',items:[["原地小跑", "3分钟"], ["肩关节环绕", "前后各10圈", "armCircle"], ["徒手深蹲", "10次", "squatReach"]]},
+{type:'strength',icon:'🏋️',title:'徒手轻训',badge:'3轮 · 约10分钟',exercises:[
+["徒手深蹲", "Bodyweight Squat", "squatReach", "股四头肌+臀", 3, "15次", 30, ["下蹲至大腿平行，膝盖对准脚尖，起来脚跟发力"]],
+["臀桥", "Low Glute Bridge", "gluteBridge", "臀大肌", 3, "15次", 30, ["顶峰夹臀2秒慢放；可抱水瓶加重"]],
+["跪姿俯卧撑", "Kneeling Push-Up", "kneePushup", "胸+手臂", 3, "10次", 30, ["身体一条线，胸口接近地面再推起"]],
+["平板支撑", "Front Plank", "plank", "核心", 3, "30秒", 30, ["身体一条线，不塌腰不撅臀"]]]},
+{type:'cardio',icon:'🥊',title:'可选拳击',badge:'30分钟',cardio:{"mode": "Switch 有氧拳击（可选）", "incline": "—", "speed": "跟打游戏节奏", "hr": "130-150 bpm", "duration": 30}},
+{type:'stretch',icon:'🧘',title:'拉伸放松',badge:'5分钟',items:[["猫牛式", "8次", "catCow"], ["婴儿式", "30秒", "childPose"], ["股四头肌拉伸", "30秒/侧", "quadStretch"], ["小腿拉伸", "30秒/侧", "calfStretch"]]},
+{type:'meal',icon:'🍽️',title:'居家饮食',badge:'约1300-1380 kcal'}]},
+day7:{title:'周日',subtitle:'休息日',icon:'周日',goal:'恢复 · 散步 + 拉伸放松',mealFocus:'休息日热量1300-1380 kcal，蛋白质保持120g+/天不降低；多喝水2L+，睡够7-8小时。一周结束，下周继续。',sections:[
+{type:'stretch',icon:'🚶',title:'休息日活动',badge:'30分钟可选',items:[["轻度散步", "30-40分钟"], ["瑜伽/泡沫轴放松", "15分钟"], ["全身静态拉伸", "10分钟"], ["热水澡放松", "10分钟"]]},
+{type:'meal',icon:'🍽️',title:'休息日饮食',badge:'约1300-1380 kcal'}]}
+};
+const mealOptions=[{title:'早餐',desc:'优质蛋白 + 复合碳水 · 全天营养基础',foods:[['无糖酸奶','150g'],['燕麦','40g'],['水煮蛋','1个'],['蓝莓','一小把']]},{title:'午餐',desc:'主食 + 蛋白 + 蔬菜均衡搭配',foods:[['鸡胸肉/瘦牛肉','1.5掌心'],['杂粮饭','1小碗'],['绿叶菜','2拳'],['汤/水','1碗']]},{title:'晚餐',desc:'高蛋白 + 蔬菜 · 主食少量',foods:[['虾仁/鱼/豆腐','1.5掌心'],['绿叶菜','2拳'],['玉米/红薯','半个']]},{title:'加餐（可选）',desc:'饿了再吃，不饿不吃',foods:[['无糖豆浆/低脂奶','1杯'],['坚果','10g'],['水果','1个']]},{title:'饮水与原则',desc:'减脂期核心原则',foods:[['每日饮水','2000-2500ml'],['蛋白质','120-140g/天'],['睡眠','7-8小时']]}];
+let currentDay='day1';let completedSets=JSON.parse(localStorage.getItem('fitnessSets4')||'{}');let checkins=JSON.parse(localStorage.getItem('fitnessCheckins4')||'{}');let floatTimerInterval=null;let cardioTimers={};
+function todayKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function normalizeExercise(e){return{name:e[0],en:e[1],kind:e[2],muscle:e[3],sets:e[4],reps:e[5],rest:e[6],tips:e[7]}}
+function normalizeItem(item,idx){return{icon:String(idx+1),text:item[0],rep:item[1],kind:item[2]}}
+function imgTag(src,alt,cls=''){return `<img class="${cls}" src="${src}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;fallback&quot;>${alt}</div>'">`}
+function tutorialImg(kind,name){return imgTag(exerciseImages[kind],name)}
+function parseSeconds(rep){const m=rep.match(/(\d+)\s*秒/);return m?parseInt(m[1]):0}
+function movementImg(item){const src=movementImages[item.kind];return src?`<div class="ws-thumb">${imgTag(src,item.text)}</div>`:''}
+function timerBtn(rep){const sec=parseSeconds(rep);if(!sec)return '';return `<span class="ws-timer" onclick="event.stopPropagation();startMovementTimer(${sec},this)">⏱${sec}s</span>`}
+function searchUrl(site,name){const q=encodeURIComponent(`${name} 健身动作教程`);return site==='bili'?`https://search.bilibili.com/all?keyword=${q}`:`https://www.bing.com/videos/search?q=${q}`}
+function videoLinks(name){return `<div class="video-links"><a class="video-link" href="${searchUrl('bili',name)}" target="_blank" rel="noopener">B站教程</a><a class="video-link xhs" href="${searchUrl('bing',name)}" target="_blank" rel="noopener">必应视频</a></div>`}
+function startMovementTimer(seconds,el){if(el.classList.contains('running')){clearInterval(el._timer);el.classList.remove('running');el.textContent='⏱'+seconds+'s';el.style.background='';el.style.color='';return}let remaining=seconds;el.classList.add('running');el.textContent=remaining+'s';el._timer=setInterval(()=>{remaining--;el.textContent=remaining+'s';if(remaining<=0){clearInterval(el._timer);el.classList.remove('running');el.textContent='✓完成';el.style.background='var(--green)';el.style.color='#fff';if(navigator.vibrate)navigator.vibrate([200,100,200]);setTimeout(()=>{el.textContent='⏱'+seconds+'s';el.style.background='';el.style.color=''},3000)}},1000)}
+function renderTabs(){const tabs=document.getElementById('dayTabs');tabs.innerHTML='';Object.keys(plan).forEach(k=>{const d=plan[k];const tab=document.createElement('div');tab.className='day-tab'+(k===currentDay?' active':'');tab.innerHTML=`<span class="day-num">${d.icon}</span><span class="day-name">${d.subtitle}</span>`;tab.onclick=()=>{currentDay=k;render()};tabs.appendChild(tab)})}
+function render(){renderTabs();const d=plan[currentDay];let html=renderSummary(d)+renderCheckin();html+=`<div style="padding:10px 16px 4px;font-size:12px;color:var(--text2)">目标肌群：<span style="color:var(--accent3)">${d.goal}</span></div>`;d.sections.forEach((sec,si)=>{const secKey=`${currentDay}_${si}`;const isOpen=si<=1;html+=`<div class="section sec-${sec.type} ${isOpen?'open':''}"><div class="section-header" onclick="this.parentElement.classList.toggle('open')"><span class="icon">${sec.icon}</span><span>${sec.title}</span><span class="badge">${sec.badge}</span><span class="arrow">▼</span></div><div class="section-body">`;if(sec.items){html+='<div class="ws-list">';sec.items.map(normalizeItem).forEach(item=>html+=`<div class="ws-item"><span class="ws-icon">${item.icon}</span><span class="ws-text">${item.text}</span><span class="ws-rep">${item.rep}</span>${timerBtn(item.rep)}<a class="ws-bili" href="${searchUrl('bili',item.text)}" target="_blank" rel="noopener">📺教程</a></div>`);html+='</div>'}if(sec.exercises){sec.exercises.map(normalizeExercise).forEach((ex,ei)=>{const exKey=`${secKey}_${ei}`;html+=`<div class="ex-card"><div class="ex-top" onclick="this.parentElement.classList.toggle('open')"><div class="ex-img">${tutorialImg(ex.kind,ex.name)}</div><div class="ex-info"><div class="ex-name">${ex.name}</div><div class="ex-en">${ex.en}</div><span class="ex-muscle">${ex.muscle}</span></div><button class="ex-toggle">▼</button></div><div class="ex-detail"><div class="figure-large">${tutorialImg(ex.kind,ex.name)}<div class="figure-caption">教程图：常见动作示范图，按图中轨迹和目标肌群练习</div><div class="source-note">动作演示动图来自开源数据集 exercises-dataset (GitHub: hasaneyldrm)，© Gym Visual；如图源失效会自动显示文字占位。</div></div>${videoLinks(ex.name)}<div style="font-size:12px;color:var(--text2);margin-bottom:8px">${ex.sets}组 × ${ex.reps} · 休息${ex.rest}秒</div><div class="sets-row">`;for(let s=0;s<ex.sets;s++){const done=completedSets[`${exKey}_${s}`];html+=`<div class="set-chip ${done?'done':''}" onclick="event.stopPropagation();toggleSet('${exKey}_${s}',this)"><span class="check">${done?'✓':'○'}</span>第${s+1}组</div>`}html+=`</div><span class="rest-trigger" onclick="startFloatTimer(${ex.rest})">开始休息 ${ex.rest}秒</span><ul class="tips">${ex.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`})}if(sec.cardio){html+=`<div class="cardio-box"><div class="cardio-info">模式：<b>${sec.cardio.mode}</b><br>坡度：${sec.cardio.incline} · 速度：${sec.cardio.speed}<br>心率：${sec.cardio.hr}</div><div class="timer-display" id="cardioTimer_${si}">00:00</div><div class="timer-btns"><button class="tbtn start" onclick="toggleCardioTimer(${si},${sec.cardio.duration})">开始/暂停</button><button class="tbtn reset" onclick="resetCardioTimer(${si})">重置</button></div></div>`}if(sec.type==='meal')html+=renderMeal(d);html+='</div></div>'});html+=`<button class="reset-day" onclick="resetDay()">重置今日组数进度</button>`;document.getElementById('content').innerHTML=html;updateProgress()}
+function renderSummary(d){const total=getTotalStats();return `<div class="quick-panel"><div class="quick-card"><div class="quick-title">本日目标</div><div class="quick-value">${d.subtitle}</div><div class="quick-sub">${d.goal}</div></div><div class="quick-card"><div class="quick-title">累计打卡</div><div class="quick-value">${total.days}天</div><div class="quick-sub">当前连续 ${total.streak} 天</div></div></div>`}
+function renderCheckin(){const today=todayKey();const done=!!checkins[today];const dates=[];for(let i=20;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;dates.push({k,day:d.getDate()})}const stats=getTotalStats();return `<div class="section checkin-section"><div class="section-header" onclick="this.parentElement.classList.toggle('open')"><span class="icon">📅</span><span>健身打卡</span><span class="badge">${done?'今日已打卡':stats.days+'天累计'}</span><span class="arrow">▼</span></div><div class="section-body"><div style="padding:4px 0 8px"><button class="checkin-btn ${done?'done':''}" onclick="toggleCheckin()" style="margin:0;width:100%">${done?'今日已打卡':'完成今日打卡'}</button></div><div class="checkin-meta"><div class="meta-box"><div class="meta-num">${stats.days}</div><div class="meta-label">累计天数</div></div><div class="meta-box"><div class="meta-num">${stats.streak}</div><div class="meta-label">连续打卡</div></div><div class="meta-box"><div class="meta-num">${stats.month}</div><div class="meta-label">本月打卡</div></div></div><div class="calendar">${dates.map(x=>`<div class="cal-day ${checkins[x.k]?'done':''} ${x.k===today?'today':''}">${checkins[x.k]?'✓':x.day}</div>`).join('')}</div></div></div>`}
+function renderMeal(d){return `<div style="padding:12px 4px"><div class="meal-note">${d.mealFocus}<br>建议：练后30-90分钟吃，优先保证蛋白质；如果晚上很晚训练，选择清爽高蛋白，不要高油高糖。</div>${mealOptions.map(m=>`<div class="meal-card"><div class="meal-title">${m.title}</div><div class="meal-desc">${m.desc}</div><div class="meal-grid">${m.foods.map(f=>`<div class="food"><b>${f[0]}</b>${f[1]}</div>`).join('')}</div></div>`).join('')}<div class="meal-note">小基数减脂塑型别极端节食：训练日可以吃主食，蛋白质尽量达到体重kg × 1.6-2.0g/天。</div></div>`}
+function toggleSet(key,el){completedSets[key]=!completedSets[key];localStorage.setItem('fitnessSets4',JSON.stringify(completedSets));el.className='set-chip'+(completedSets[key]?' done':'');el.querySelector('.check').textContent=completedSets[key]?'✓':'○';updateProgress()}
+function updateProgress(){const d=plan[currentDay];let total=0,done=0;d.sections.forEach((sec,si)=>{if(sec.exercises){sec.exercises.forEach((_,ei)=>{const ex=normalizeExercise(sec.exercises[ei]);for(let s=0;s<ex.sets;s++){total++;if(completedSets[`${currentDay}_${si}_${ei}_${s}`])done++}})}});const pct=total?Math.round(done/total*100):0;document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressText').textContent=pct===100?'完成！':pct+'%'}
+function toggleCheckin(){const k=todayKey();if(checkins[k])delete checkins[k];else checkins[k]={day:currentDay,time:new Date().toISOString()};localStorage.setItem('fitnessCheckins4',JSON.stringify(checkins));render()}
+function getTotalStats(){const keys=Object.keys(checkins).sort();const now=new Date();const ym=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;let streak=0;for(let i=0;i<365;i++){const d=new Date();d.setDate(d.getDate()-i);const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;if(checkins[k])streak++;else if(i>0)break}return{days:keys.length,streak,month:keys.filter(k=>k.startsWith(ym)).length}}
+function startFloatTimer(seconds){const ft=document.getElementById('floatTimer'),ftTime=document.getElementById('ftTime');ft.classList.add('show');let remaining=seconds;ftTime.textContent=formatTime(remaining);if(floatTimerInterval)clearInterval(floatTimerInterval);floatTimerInterval=setInterval(()=>{remaining--;ftTime.textContent=formatTime(remaining);if(remaining<=0){clearInterval(floatTimerInterval);ftTime.textContent='完成';if(navigator.vibrate)navigator.vibrate([200,100,200]);setTimeout(()=>ft.classList.remove('show'),2000)}},1000)}
+function closeFloatTimer(){document.getElementById('floatTimer').classList.remove('show');if(floatTimerInterval)clearInterval(floatTimerInterval)}
+function toggleCardioTimer(si,maxMin){const el=document.getElementById(`cardioTimer_${si}`);if(cardioTimers[si]){clearInterval(cardioTimers[si]);delete cardioTimers[si];el.classList.remove('running');return}let seconds=0,maxSeconds=maxMin*60;el.classList.add('running');el.classList.remove('done');cardioTimers[si]=setInterval(()=>{seconds++;el.textContent=formatTime(seconds);if(seconds>=maxSeconds){clearInterval(cardioTimers[si]);delete cardioTimers[si];el.classList.remove('running');el.classList.add('done');if(navigator.vibrate)navigator.vibrate([200,100,200,100,200])}},1000)}
+function resetCardioTimer(si){if(cardioTimers[si]){clearInterval(cardioTimers[si]);delete cardioTimers[si]}const el=document.getElementById(`cardioTimer_${si}`);el.textContent='00:00';el.classList.remove('running','done')}
+function formatTime(sec){const m=Math.floor(Math.abs(sec)/60).toString().padStart(2,'0'),s=(Math.abs(sec)%60).toString().padStart(2,'0');return `${m}:${s}`}
+function resetDay(){const d=plan[currentDay];d.sections.forEach((sec,si)=>{if(sec.exercises){sec.exercises.forEach((raw,ei)=>{const ex=normalizeExercise(raw);for(let s=0;s<ex.sets;s++)delete completedSets[`${currentDay}_${si}_${ei}_${s}`]})}});localStorage.setItem('fitnessSets4',JSON.stringify(completedSets));render()}
+render();
+
+</script>
+
+
+</body></html>
